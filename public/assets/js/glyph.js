@@ -221,7 +221,7 @@
       }
       if (countEl) {
         countEl.textContent = shown.length === all.length
-          ? all.length + " listings"
+          ? all.length + (all.length === 1 ? " listing" : " listings")
           : shown.length + " of " + all.length;
       }
     }
@@ -304,6 +304,67 @@
     });
   }
 
+  /* ---- the featured event ------------------------------------------------- */
+
+  // The lineup is in the markup; this only tells it what time it is. Hours carry
+  // their own UTC offset, so "on now" is right from any time zone. It wakes at
+  // each boundary, and again when a sleeping tab comes back.
+  function feature(options) {
+    var root = document.querySelector(options.target);
+    if (!root) return;
+    var status = options.status ? document.querySelector(options.status) : null;
+    var clock = options.now || function () { return Date.now(); };
+    var announced = status ? status.textContent : "";
+    var timer = null;
+    var hours = Array.prototype.map.call(root.querySelectorAll("[data-start]"), function (el) {
+      return {
+        el: el,
+        start: Date.parse(el.getAttribute("data-start")),
+        end: Date.parse(el.getAttribute("data-end")),
+        label: el.querySelector("h3").textContent,
+        host: el.querySelector(".hour-when p").textContent
+      };
+    });
+    if (!hours.length) return;
+
+    function render() {
+      var now = clock();
+      var phase = now < hours[0].start ? "before"
+        : now >= hours[hours.length - 1].end ? "after" : "during";
+      var current = null;
+
+      hours.forEach(function (hour) {
+        var on = now >= hour.start && now < hour.end;
+        if (on) current = hour;
+        hour.el.toggleAttribute("data-now", on);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-phase]"), function (el) {
+        el.hidden = el.getAttribute("data-phase").split(" ").indexOf(phase) === -1;
+      });
+
+      if (status) {
+        if (current) {
+          status.innerHTML = '<a href="#' + current.el.id + '">On now, ' +
+            escapeHtml(current.label) + "</a>. " + escapeHtml(current.host) + ".";
+        } else {
+          status.textContent = announced;
+        }
+      }
+
+      clearTimeout(timer);
+      var next = hours.map(function (hour) { return hour.start; })
+        .concat(hours[hours.length - 1].end)
+        .filter(function (moment) { return moment > now; })[0];
+      // setTimeout overflows past about 24 days and would fire at once.
+      if (next) timer = setTimeout(render, Math.min(next - now + 250, 86400000));
+    }
+
+    render();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) render();
+    });
+  }
+
   /* ---- the coverage table ----------------------------------------------- */
 
   function coverage(options) {
@@ -334,6 +395,7 @@
   window.Glyph = {
     board: board,
     upcoming: upcoming,
+    feature: feature,
     coverage: coverage,
     load: loadListings,
     kinds: KIND_LABELS,

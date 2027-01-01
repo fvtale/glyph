@@ -9,19 +9,20 @@ are tested here, without git or a network.
 from __future__ import annotations
 
 import sys
-from datetime import date, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "feed"))
 
+import build                                      # noqa: E402
 import intake                                     # noqa: E402
 
 VENUES = {
     "kgb-bar": {"id": "kgb-bar", "name": "KGB Bar", "region": "manhattan",
                 "site": "https://www.kgbbar.com"},
 }
-NEXT_WEEK = (date.today() + timedelta(days=7)).isoformat()
+NEXT_WEEK = (build.today() + timedelta(days=7)).isoformat()
 
 
 def listing(**overrides) -> dict:
@@ -79,7 +80,7 @@ def test_a_file_with_no_source_is_judged_as_the_board_will_see_it():
 
 def test_a_listing_in_the_past_is_a_problem_for_a_new_proposal():
     # For a fresh submission, last week is a typo in the year.
-    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    yesterday = (build.today() - timedelta(days=1)).isoformat()
     item = listing(date=yesterday, id=f"kgb-bar-{yesterday}-prose-night")
     verdicts = judge(item)
     assert not intake.is_clean(verdicts)

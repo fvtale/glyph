@@ -1,0 +1,16 @@
+{
+  "id": "poetry-project-2027-01-01-new-years-day-marathon",
+  "title": "53rd Annual New Year's Day Marathon",
+  "kind": "reading",
+  "date": "2027-01-01",
+  "time": "13:00",
+  "endTime": "00:00",
+  "venueId": "poetry-project",
+  "venue": "The Poetry Project",
+  "neighborhood": "East Village",
+  "region": "manhattan",
+  "price": "$20–35",
+  "accessibility": "St. Mark’s Church is wheelchair accessible.",
+  "description": "More than 140 poets, musicians, dancers and artists in the Sanctuary at St. Mark's Church. At the door: $35 for 1pm to 6pm, $35 for 7pm to midnight, $20 from 9pm. Livestream $5 to $25.",
+  "url": "https://www.poetryproject.org/marathon"
+}

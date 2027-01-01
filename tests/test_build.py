@@ -9,7 +9,7 @@ merge, dedupe precedence, and the fingerprint that decides whether to commit.
 from __future__ import annotations
 
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -28,7 +28,7 @@ def listing(**overrides) -> dict:
         "id": "kgb-bar-2099-01-01-prose-night",
         "title": "Prose night",
         "kind": "reading",
-        "date": (date.today() + timedelta(days=7)).isoformat(),
+        "date": (build.today() + timedelta(days=7)).isoformat(),
         "time": "19:00",
         "venue": "KGB Bar",
         "venueId": "kgb-bar",
@@ -56,17 +56,31 @@ def test_every_required_field_is_required(field):
 
 
 def test_yesterday_is_not_a_listing():
-    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    yesterday = (build.today() - timedelta(days=1)).isoformat()
     assert build.why_invalid(listing(date=yesterday), VENUES) == "in the past"
 
 
 def test_today_still_counts():
     # A reading tonight is the single most useful row on the board.
-    assert build.why_invalid(listing(date=date.today().isoformat()), VENUES) is None
+    assert build.why_invalid(listing(date=build.today().isoformat()), VENUES) is None
+
+
+def test_tonight_survives_midnight_in_utc(monkeypatch):
+    # 9pm on New Year's Day in New York is already January 2 on the runner. The
+    # reading going on right then must still be on the board.
+    class NinePm(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 1, 2, 2, 0, tzinfo=timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(build, "datetime", NinePm)
+    assert build.today() == date(2027, 1, 1)
+    assert build.why_invalid(listing(date="2027-01-01"), VENUES) is None
+    assert build.why_invalid(listing(date="2026-12-31"), VENUES) == "in the past"
 
 
 def test_a_date_past_the_horizon_is_a_parsing_bug():
-    far = (date.today() + timedelta(days=build.MAX_HORIZON_DAYS + 1)).isoformat()
+    far = (build.today() + timedelta(days=build.MAX_HORIZON_DAYS + 1)).isoformat()
     assert "horizon" in build.why_invalid(listing(date=far), VENUES)
 
 
@@ -95,7 +109,7 @@ def test_relative_url_is_dropped():
 def test_shape_only_check_accepts_a_listing_that_is_simply_over():
     # A merged reading from last week is not a broken file; CI must not go red
     # every morning as approved listings age out.
-    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    yesterday = (build.today() - timedelta(days=1)).isoformat()
     assert build.why_invalid(listing(date=yesterday), VENUES, temporal=False) is None
 
 
@@ -174,8 +188,8 @@ def test_source_order_breaks_a_tie_between_two_scrapers():
 
 
 def test_different_days_at_one_venue_are_not_duplicates():
-    day_one = listing(id="a", date=(date.today() + timedelta(days=1)).isoformat())
-    day_two = listing(id="b", date=(date.today() + timedelta(days=2)).isoformat())
+    day_one = listing(id="a", date=(build.today() + timedelta(days=1)).isoformat())
+    day_two = listing(id="b", date=(build.today() + timedelta(days=2)).isoformat())
     assert len(build.dedupe([day_one, day_two], ["kgb-bar"])) == 2
 
 
@@ -243,6 +257,11 @@ class TestRefusingToWrite:
         assert build.refusal([], {"events": []}, bootstrap=False,
                              board_exists=True) is None
 
+    def test_listings_that_have_simply_happened_are_not_lost(self):
+        yesterday = (build.today() - timedelta(days=1)).isoformat()
+        assert build.refusal([], {"events": [listing(date=yesterday)]},
+                             bootstrap=False, board_exists=True) is None
+
     def test_the_very_first_run_needs_bootstrap(self):
         reason = build.refusal([], {"events": []}, bootstrap=False, board_exists=False)
         assert "bootstrap" in reason
@@ -259,7 +278,7 @@ class TestRefusingToWrite:
 def test_a_listing_never_seen_before_is_first_seen_today():
     current = [listing(id="brand-new")]
     build.carry_first_seen({"events": []}, current)
-    assert current[0]["firstSeen"] == date.today().isoformat()
+    assert current[0]["firstSeen"] == build.today().isoformat()
 
 
 # ---------------------------------------------------------------------------
