@@ -4,15 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glyph — The most beautiful kind of data</title>
-<meta name="description" content="Glyph. The most beautiful kind of data. A calendar of readings, open mics, workshops, launches and panels across the New York metro area, plus work from local poets and authors published with their permission.">
+<meta name="description" content="Glyph's featured event: The Poetry Project's 53rd Annual New Year's Day Marathon, hour by hour. Plus a calendar of readings, open mics, workshops, launches and panels across the New York metro area.">
+<link rel="canonical" href="https://datarail.org/glyph/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glyph">
+<meta property="og:title" content="The New Year&rsquo;s Day Marathon, hour by hour">
+<meta property="og:description" content="More than 140 poets, musicians, dancers and artists, 1pm to midnight, January 1, 2027. Featured on Glyph, the New York literary calendar.">
+<meta property="og:url" content="https://datarail.org/glyph/">
+<meta property="og:image" content="https://datarail.org/glyph/assets/img/marathon-2027.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word Marathon in large serif type above eleven bands of colour running from paper white through oxblood to near black, one for each hour.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/css/glyph.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "The Poetry Project's 53rd Annual New Year's Day Marathon",
+  "startDate": "2027-01-01T13:00:00-05:00",
+  "endDate": "2027-01-02T00:00:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+  "url": "https://www.poetryproject.org/marathon",
+  "location": [
+    {
+      "@type": "Place",
+      "name": "St. Mark's Church",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "131 E 10th St",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "VirtualLocation",
+      "url": "https://poetryproject.app.neoncrm.com/nx/portal/neonevents/events?path=%2Fportal%2Fevents%2F68890"
+    }
+  ],
+  "organizer": {
+    "@type": "Organization",
+    "name": "The Poetry Project",
+    "url": "https://www.poetryproject.org"
+  }
+}
+</script>
 </head>
 <body>
 
 <header class="top">
   <div class="shell top-inner">
     <a class="wordmark" href="index.html">Glyph<span class="marks">&#182; &#8224; &#8225; &#167;</span></a>
+      <span class="tagline">The most beautiful kind of data</span>
     <nav class="links" aria-label="Main">
       <a href="calendar.html">Calendar</a>
       <a href="poets/index.html">Poets &amp; authors</a>
@@ -24,12 +70,347 @@
 
 <main>
 
+  <!-- The featured event. Everything a visitor reads is in the markup, so it holds
+       without script; Glyph.feature() only marks the hour that is on now and
+       retires the buttons once it is over. docs/design.md says how to replace it. -->
+  <article class="feature" id="feature" aria-labelledby="feature-title">
+
+    <header class="feature-head">
+      <p class="feature-kicker">
+        <span class="tag tag--reading">Featured event</span>
+        <span id="feature-status">Friday, January 1, 2027, 1pm to midnight</span>
+      </p>
+      <h1 id="feature-title">
+        <span class="feature-series">The Poetry Project&rsquo;s 53rd Annual New Year&rsquo;s Day</span>
+        <span class="feature-name">Marathon</span>
+      </h1>
+      <div class="feature-facts">
+        <p class="feature-lede" data-phase="before during">
+          More than 140 poets, musicians, dancers and artists take one stage, one
+          after another, from the first afternoon of the year until midnight.
+        </p>
+        <p class="feature-lede" data-phase="after" hidden>
+          More than 140 poets, musicians, dancers and artists were billed for one
+          stage, from the first afternoon of 2027 until midnight. This is the
+          lineup as it was announced.
+        </p>
+        <dl>
+          <div>
+            <dt>Where</dt>
+            <dd>The Sanctuary at St. Mark&rsquo;s Church<br>131 E 10th St, East Village</dd>
+          </div>
+          <div data-phase="before during">
+            <dt>At the door</dt>
+            <dd>$35 for 1pm to 6pm<br>$35 for 7pm to midnight<br>$20 from 9pm on</dd>
+          </div>
+          <div data-phase="before during">
+            <dt>From anywhere</dt>
+            <dd>Livestream, $5 to $25<br>with live transcription</dd>
+          </div>
+        </dl>
+        <p class="feature-actions">
+          <a class="btn" data-phase="before during" target="_blank" rel="noopener noreferrer" href="https://poetryproject.app.neoncrm.com/nx/portal/neonevents/events?path=%2Fportal%2Fevents%2F68890">Get the livestream</a>
+          <a class="btn" data-phase="after" hidden target="_blank" rel="noopener noreferrer" href="https://www.poetryproject.org/donations">Support the Project</a>
+          <a class="btn btn--ghost" target="_blank" rel="noopener noreferrer" href="https://www.poetryproject.org/marathon">Event page</a>
+        </p>
+      </div>
+    </header>
+
+    <h2 class="visually-hidden">The lineup, hour by hour</h2>
+    <ol class="hours">
+      <li class="hour" id="hour-13" data-hour="13" data-start="2027-01-01T13:00:00-05:00" data-end="2027-01-01T14:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T13:00:00-05:00">1pm to 2pm</time></h3>
+            <p>Hosted by Marcos de la Fuente</p>
+          </div>
+          <ul class="names">
+            <li>CAConrad</li>
+            <li>Michael Cavuto</li>
+            <li>Sara Jane Stoner</li>
+            <li>Foamola</li>
+            <li>L Scully</li>
+            <li>Christian Derek Aguilar</li>
+            <li>Erica Hunt</li>
+            <li>Mel Elberg</li>
+            <li>Meredith Starkman</li>
+            <li>Greg Masters</li>
+            <li>Shanzhai Lyric</li>
+            <li>Valeria Pedraza</li>
+            <li>Peter Zummo, Ernie Brooks, Peter Galub, and Bill Ruyle</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-14" data-hour="14" data-start="2027-01-01T14:00:00-05:00" data-end="2027-01-01T15:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T14:00:00-05:00">2pm to 3pm</time></h3>
+            <p>Hosted by Erica Hunt</p>
+          </div>
+          <ul class="names">
+            <li>Edmund Berrigan</li>
+            <li>Terrence Arjoon</li>
+            <li>David Kirschenbaum</li>
+            <li>Anna Aksenova</li>
+            <li>Andrew Smyth</li>
+            <li>Joel Watson</li>
+            <li>Tess Dworman</li>
+            <li>Marcos de la Fuente</li>
+            <li>Dena Igusti</li>
+            <li>Vincent Katz</li>
+            <li>Rob Arnold</li>
+            <li>Tessa Bolsover</li>
+            <li>Vanessa Ague</li>
+            <li>Shelley Hirsch</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-15" data-hour="15" data-start="2027-01-01T15:00:00-05:00" data-end="2027-01-01T16:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T15:00:00-05:00">3pm to 4pm</time></h3>
+            <p>Hosted by Dave Morse</p>
+          </div>
+          <ul class="names">
+            <li>Sasha Frere-Jones</li>
+            <li>Morgan Võ</li>
+            <li>Eleni Sikelianos</li>
+            <li>Kyle Carrero Lopez</li>
+            <li>Bob Holman</li>
+            <li>Malcolm-x Betts</li>
+            <li>Erin Markey</li>
+            <li>Emily Davis</li>
+            <li>Marcella Durand</li>
+            <li>Dia Felix</li>
+            <li>Barbara Henning</li>
+            <li>Elizabeth Reddin</li>
+            <li>Jay Gao</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-16" data-hour="16" data-start="2027-01-01T16:00:00-05:00" data-end="2027-01-01T17:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T16:00:00-05:00">4pm to 5pm</time></h3>
+            <p>Hosted by Timmhotep Aku</p>
+          </div>
+          <ul class="names">
+            <li>Ted Rees</li>
+            <li>Isabel Sobral Campos</li>
+            <li>Lila Dlaboha</li>
+            <li>Grace Nissan</li>
+            <li>Kaur Alia Ahmed + Honey Pluton</li>
+            <li>Sol Cabrini</li>
+            <li>Anna Cataldo</li>
+            <li>Josef Kaplan</li>
+            <li>Jennifer Firestone</li>
+            <li>Allison Arteaga Argumedo</li>
+            <li>Don Yorty</li>
+            <li>Patricia Spears Jones</li>
+            <li>Geoffrey Olsen</li>
+            <li>Yoshiko Chuma</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-17" data-hour="17" data-start="2027-01-01T17:00:00-05:00" data-end="2027-01-01T18:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T17:00:00-05:00">5pm to 6pm</time></h3>
+            <p>Hosted by Anthony Roth Costanzo</p>
+          </div>
+          <ul class="names">
+            <li>Simone White</li>
+            <li>Salma Shamel</li>
+            <li>MOTHERBOARD</li>
+            <li>Laura Henriksen</li>
+            <li>Joselia Hughes</li>
+            <li>E.A. Bethea + Patrick Holmes</li>
+            <li>MARCUS SCOTT WILLIAMS</li>
+            <li>Ed Friedman + Sam Friedman</li>
+            <li>Jacqueline Waters</li>
+            <li>Evan Welsh</li>
+            <li>Wendy Eisenberg</li>
+            <li>Anthony Roth Costanzo + Bryan Wagorn</li>
+            <li>Anne Waldman</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-18" data-hour="18" data-start="2027-01-01T18:00:00-05:00" data-end="2027-01-01T19:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T18:00:00-05:00">6pm to 7pm</time></h3>
+            <p>Interval</p>
+          </div>
+          <p class="interval">The Sanctuary is cleared and reset. Belly Chorus performs outdoors, in front of the entrance.</p>
+        </div>
+      </li>
+      <li class="hour" id="hour-19" data-hour="19" data-start="2027-01-01T19:00:00-05:00" data-end="2027-01-01T20:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T19:00:00-05:00">7pm to 8pm</time></h3>
+            <p>Hosted by Morgan Bassichis</p>
+          </div>
+          <ul class="names">
+            <li>Cuthwulf Eileen Myles</li>
+            <li>Tom Cole</li>
+            <li>L. Israh Afridi</li>
+            <li>DAYS (Ethan Philbrick + Ned Riseley)</li>
+            <li>Jimin Seo</li>
+            <li>Hamed Sinno</li>
+            <li>Ryan Sawyer</li>
+            <li>Spike Einbinder</li>
+            <li>Bailey Cohen-Vera</li>
+            <li>E. R. Pulgar</li>
+            <li>Ali Jaffery</li>
+            <li>Nathan Storey</li>
+            <li>Chloë Engel</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-20" data-hour="20" data-start="2027-01-01T20:00:00-05:00" data-end="2027-01-01T21:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T20:00:00-05:00">8pm to 9pm</time></h3>
+            <p>Hosted by Hari Nef</p>
+          </div>
+          <ul class="names">
+            <li>Gillian McCain</li>
+            <li>m.s. RedCherries</li>
+            <li>erica kaufman</li>
+            <li>Jess Barbagallo</li>
+            <li>Ariel Goldberg</li>
+            <li>Kat Sotelo, Gigi del Rosario, Graham Cracker, Erica Enriquez, and Bullitt</li>
+            <li>Hannah Baer</li>
+            <li>Patrick DeDauw</li>
+            <li>Julio Torres</li>
+            <li>Anselm Berrigan</li>
+            <li>Garrett Devoe</li>
+            <li>Christopher Rey Pérez</li>
+            <li>Brenda Coultas</li>
+            <li>Early Shinada</li>
+            <li>Tyler Ashley</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-21" data-hour="21" data-start="2027-01-01T21:00:00-05:00" data-end="2027-01-01T22:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T21:00:00-05:00">9pm to 10pm</time></h3>
+            <p>Hosted by Jasmine Sanders</p>
+          </div>
+          <ul class="names">
+            <li>Rainer Diana Hamilton</li>
+            <li>Bahaar Ahsan</li>
+            <li>Sean Donovan</li>
+            <li>Afsana Mousavi</li>
+            <li>Zora Jade Khiry</li>
+            <li>Morgan Bassichis</li>
+            <li>Peter Cramer + Jack Waters</li>
+            <li>Mohammed Zenia Siddiq Yusef Ibrahim</li>
+            <li>Ruth Mascelli</li>
+            <li>Irene Silt</li>
+            <li>Lee Ann Brown + Tony Torn</li>
+            <li>Gundled (Eddie Baker + Colin Shop)</li>
+            <li>iiniipissiskitsaakii</li>
+            <li>Dreamcrusher</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-22" data-hour="22" data-start="2027-01-01T22:00:00-05:00" data-end="2027-01-01T23:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T22:00:00-05:00">10pm to 11pm</time></h3>
+            <p>Hosted by Will Farris</p>
+          </div>
+          <ul class="names">
+            <li>Ted Dodson</li>
+            <li>Jo Barchi</li>
+            <li>Lamin Fofana</li>
+            <li>Sahar Khraibani</li>
+            <li>MIZU</li>
+            <li>Juliet Gelfman-Randazzo</li>
+            <li>Sleth</li>
+            <li>Zefyr Lisowski</li>
+            <li>Laura Ortman + Katherine Liberovskaya</li>
+            <li>Andrea Abi-Karam</li>
+            <li>David Lindsay</li>
+            <li>NANA XOXO + Rohana</li>
+            <li>viento izquierdo-ugaz</li>
+            <li>gg200bpm</li>
+          </ul>
+        </div>
+      </li>
+      <li class="hour" id="hour-23" data-hour="23" data-start="2027-01-01T23:00:00-05:00" data-end="2027-01-02T00:00:00-05:00">
+        <div class="hour-inner">
+          <div class="hour-when">
+            <h3><time datetime="2027-01-01T23:00:00-05:00">11pm to midnight</time></h3>
+            <p>Hosted by Ethan Philbrick</p>
+          </div>
+          <ul class="names">
+            <li>Jim Behrle</li>
+            <li>Mer Wade</li>
+            <li>Tracey McTague</li>
+            <li>Heather Glynis</li>
+            <li>Pedro López</li>
+            <li>Gary Gustavo Gomez + Cerine Z</li>
+            <li>James Barickman</li>
+            <li>Noa Mendoza</li>
+            <li>Ayaz Muratoglu</li>
+            <li>Yaz Lancaster</li>
+            <li>Roberto Montes</li>
+            <li>Kay Gabriel</li>
+            <li>Mirene Arsanios</li>
+            <li>Will Farris</li>
+            <li>Nicole Wallace</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+
+  </article>
+
+  <section class="shell feature-notes" aria-label="Before you go">
+    <div data-phase="before during">
+      <h2>Getting in</h2>
+      <p>
+        In-person tickets are no longer sold online, so it is the door or the
+        stream. The Poetry Project sometimes pauses door sales when the room is
+        full, most often around 4pm to 6pm and 8pm to 11pm. If that happens,
+        they suggest trying again in an hour or two.
+      </p>
+    </div>
+    <div>
+      <h2>Access</h2>
+      <p>
+        The Poetry Project says St. Mark&rsquo;s Church is wheelchair accessible. To
+        arrange anything in advance, call
+        <a href="tel:+12126740910">212-674-0910</a> or read their
+        <a target="_blank" rel="noopener noreferrer" href="https://www.poetryproject.org/about/accessibility">access page</a>.
+      </p>
+    </div>
+    <div>
+      <h2>What it pays for</h2>
+      <p>
+        The Marathon is the Project&rsquo;s largest fundraiser of the year. It supports
+        more than 50 readings and events, a quarterly newsletter, workshops with
+        funded places, and fees for the people who perform and teach.
+        <a target="_blank" rel="noopener noreferrer" href="https://www.poetryproject.org/donations">Donate</a>.
+      </p>
+    </div>
+    <p class="feature-credit">
+      Lineup as announced December 31; performers and order may change, and
+      <a target="_blank" rel="noopener noreferrer" href="https://www.poetryproject.org/marathon">the event page</a> is the authority. See it for
+      this year&rsquo;s poster by Joey Regan, too. Glyph is not affiliated with The
+      Poetry Project.
+    </p>
+  </section>
+
   <section class="shell hero">
-    <h1>Glyph.<br>The most beautiful kind of data.</h1>
+    <h2>Glyph keeps the calendar.</h2>
     <p class="lede">
-      Glyph keeps the calendar for the New York metro literary scene — readings,
-      open mics, workshops, book launches, craft talks — and publishes work by
-      local poets and authors, with their permission and on their terms.
+      Readings, open mics, workshops, book launches and craft talks across the New
+      York metro area, and work by local poets and authors, published with their
+      permission and on their terms.
     </p>
     <p>
       <a class="btn" href="calendar.html">See what&rsquo;s on</a>
@@ -127,6 +508,7 @@
 
 <script src="assets/js/glyph.js"></script>
 <script>
+  Glyph.feature({ target: "#feature", status: "#feature-status" });
   Glyph.upcoming({ target: "#upcoming", banner: "#sample-banner", limit: 5 });
 </script>
 </body>

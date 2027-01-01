@@ -149,6 +149,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: calc(var(--step) * 2.
   font: 0.75rem/1 var(--font-mono);
   color: var(--accent-ink);
   letter-spacing: 0.18em;
+  white-space: nowrap;
   opacity: 0.8;
 }
 
@@ -172,6 +173,16 @@ nav.links a {
 }
 nav.links a:hover { color: var(--fg); }
 nav.links a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* On a phone the nav takes its own row, and the header scrolls away rather than
+   holding a fifth of the screen. */
+@media (max-width: 560px) {
+  :root { --header-h: 0px; }
+  .top { position: static; }
+  .top-inner, body:has(.feature) .top-inner { flex-wrap: wrap; gap: 0.35rem 1rem; padding-block: 0.8rem 0.5rem; }
+  nav.links { margin-left: 0; width: 100%; justify-content: space-between; gap: 0.5rem; }
+  nav.links a { font-size: 0.6875rem; letter-spacing: 0.04em; }
+}
 
 /* ---- footer ---------------------------------------------------------------- */
 
@@ -313,6 +324,118 @@ html[data-skin="board"] .chip[aria-pressed="true"] { color: #05070b; }
   .listing .blurb, .listing .note-access, .listing .note-reg { grid-column: 1 / -1; }
 }
 
+/* ---- the featured event ---------------------------------------------------- */
+
+/* One event, set as a day. It opens on paper at 1pm, goes oxblood at sunset and
+   ends on the board's near-black at 11pm, so the lineup itself walks from one
+   Glyph room to the other. Each hour names its ground, ink and label colour;
+   every pair clears 4.5:1. The feature keeps these colours in dark mode, because
+   they are the time of day rather than the theme. */
+.feature {
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --day: #f6f2ea;
+  --day-ink: #191512;
+  --oxblood: #8f2d22;
+  background: var(--day);
+  color: var(--day-ink);
+}
+@media (prefers-color-scheme: dark) { .feature { --day: #eae2d4; } }
+
+.feature [hidden], .feature-notes [hidden] { display: none; }
+
+/* The header shares the feature's edges while one is up. */
+body:has(.feature) .top-inner { max-width: none; padding-inline: clamp(1rem, 4vw, 4rem); }
+
+.feature-head {
+  --accent: var(--oxblood);
+  --accent-ink: var(--oxblood);
+  --rule: #cfc2ae;
+  --bg: var(--day);
+  padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter) clamp(1.75rem, 4vw, 3rem);
+}
+.feature-kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem;
+  margin: 0;
+  font: 0.8125rem/1.5 var(--font-mono);
+}
+.feature-kicker a { color: var(--oxblood); }
+.feature h1 { margin: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(1.25rem, 3vw, 2rem); font-weight: 400; letter-spacing: 0; }
+.feature-series { display: block; font-size: clamp(1.15rem, 2.5vw, 2.1rem); line-height: 1.25; }
+.feature-name {
+  display: block;
+  margin-left: -0.035em;
+  font-size: clamp(4.25rem, 20.5vw, 21rem);
+  line-height: 0.86; letter-spacing: -0.035em;
+  color: var(--oxblood);
+}
+.feature-facts {
+  display: grid; gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(15rem, 1fr) auto auto;
+  align-items: start;
+}
+.feature-lede { margin: 0; font-size: 1.125rem; line-height: 1.5; max-width: 30em; }
+.feature dl { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 3vw, 3rem); margin: 0; }
+.feature dt { font: 0.75rem/1.5 var(--font-mono); color: #5a5148; }
+.feature dd { margin: 0.15rem 0 0; font: 0.9375rem/1.5 var(--font-sans); }
+.feature-actions { display: grid; gap: 0.6rem; margin: 0; text-align: center; }
+.feature .btn { color: #fdf6ec; }
+.feature .btn--ghost { color: var(--oxblood); }
+
+.hours, .names { list-style: none; margin: 0; padding: 0; }
+.hour { --ground: var(--day); --ink: var(--day-ink); --label: var(--oxblood); background: var(--ground); color: var(--ink); scroll-margin-top: var(--header-h); }
+.hour[data-hour="14"] { --ground: #f2e1d0; }
+.hour[data-hour="15"] { --ground: #eac8ac; --label: #7c251b; }
+.hour[data-hour="16"] { --ground: #dd9f7e; --label: var(--day-ink); }
+.hour[data-hour="17"] { --ground: #8f2d22; --ink: #fdf3e7; --label: #f9cdb4; }
+.hour[data-hour="18"] { --ground: #74241c; --ink: #fbeee0; --label: #f4bfa4; }
+.hour[data-hour="19"] { --ground: #571c19; --ink: #f8eadc; --label: #eeb093; }
+.hour[data-hour="20"] { --ground: #3d1617; --ink: #f6e9dd; --label: #e9a183; }
+.hour[data-hour="21"] { --ground: #271114; --ink: #f5eae1; --label: #e4957a; }
+.hour[data-hour="22"] { --ground: #140c11; --ink: #f4ece7; --label: #e0846a; }
+.hour[data-hour="23"] { --ground: #05070b; --ink: #f5f5f7; --label: #42f5ff; }
+
+.hour-inner {
+  display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1rem, 1.8vw, 1.6rem) var(--gutter);
+}
+.hour-when h3 { margin: 0; font: 500 0.875rem/1.5 var(--font-mono); color: var(--label); }
+.hour-when p { margin: 0; font: 0.8125rem/1.5 var(--font-sans); }
+.names { font-size: clamp(1.1875rem, 1.95vw, 1.875rem); line-height: 1.32; text-wrap: pretty; }
+.names li { display: inline; }
+/* The slash is how prose quotes a line break in a poem. */
+.names li:not(:last-child)::after { content: "\00a0/ "; color: var(--label); }
+.interval { margin: 0; font-size: clamp(1.1875rem, 1.95vw, 1.875rem); line-height: 1.32; font-style: italic; max-width: 32em; }
+
+/* The hour that is on now is set larger. Size, not a fade on the others: every
+   name stays as readable as the rest. */
+.hour[data-now] .hour-inner { padding-block: clamp(1.75rem, 3.4vw, 3.25rem); }
+.hour[data-now] .names, .hour[data-now] .interval { font-size: clamp(1.625rem, 3.3vw, 3.25rem); line-height: 1.18; }
+.hour[data-now] .hour-when h3::after {
+  content: "On now";
+  display: block; width: max-content; margin: 0.35rem 0;
+  padding: 0.15rem 0.5rem; border-radius: 4px;
+  color: var(--ground); background: var(--label);
+}
+
+.feature-notes {
+  display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+.feature-notes h2 { margin: 0 0 0.4rem; font-size: 1.125rem; }
+.feature-notes p { margin: 0; font: 0.9375rem/1.6 var(--font-sans); color: var(--muted); }
+.feature-notes .feature-credit { grid-column: 1 / -1; font-size: 0.8125rem; max-width: 70ch; }
+
+@media (max-width: 1100px) {
+  .feature-facts { grid-template-columns: 1fr; }
+  .feature-actions { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 720px) {
+  .hour-inner { grid-template-columns: 1fr; }
+  .hour-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
+  .hour[data-now] .hour-when h3::after { display: inline-block; margin: 0 0 0 0.6rem; }
+}
+
 /* ---- paper pages ----------------------------------------------------------- */
 
 .lede {
@@ -321,7 +444,9 @@ html[data-skin="board"] .chip[aria-pressed="true"] { color: #05070b; }
   max-width: 32em;
   margin: 0 0 1.5em;
 }
-html[data-skin="paper"] .hero { padding: clamp(2.5rem, 8vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+/* padding-block, not the shorthand: that zeroes the gutters .shell provides. */
+html[data-skin="paper"] .hero { padding-block: clamp(2.5rem, 8vw, 5rem) clamp(1.5rem, 4vw, 2.5rem); }
+.hero h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); letter-spacing: -0.015em; }
 
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .card {

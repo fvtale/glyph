@@ -26,6 +26,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -52,6 +53,16 @@ REQUIRED_FIELDS = (
 )
 MAX_HORIZON_DAYS = 240
 MAX_EVENTS = 400
+NEW_YORK = ZoneInfo("America/New_York")
+
+
+def today() -> date:
+    """Today in New York, which is where every listing happens.
+
+    The runner keeps UTC, where tomorrow starts at 7 or 8pm New York time. Using
+    its date would take tonight's readings off the board as their doors open.
+    """
+    return datetime.now(NEW_YORK).date()
 
 
 # ---------------------------------------------------------------------------
@@ -90,11 +101,11 @@ def why_invalid(listing: dict, venues: dict[str, dict],
     except ValueError:
         return f"unparseable date {listing['date']!r}"
     if temporal:
-        today = date.today()
-        if when < today:
+        now = today()
+        if when < now:
             return "in the past"
         # A date years out is a parsing bug, not a listing.
-        if when > today + timedelta(days=MAX_HORIZON_DAYS):
+        if when > now + timedelta(days=MAX_HORIZON_DAYS):
             return f"beyond the {MAX_HORIZON_DAYS}-day horizon"
     if not re.match(r"^https?://", listing["url"]):
         return f"url is not absolute http(s): {listing['url']!r}"
@@ -221,9 +232,9 @@ def carry_first_seen(previous: dict, listings: list[dict]) -> None:
         for listing in previous.get("events", [])
         if listing.get("firstSeen")
     }
-    today = date.today().isoformat()
+    first_seen = today().isoformat()
     for listing in listings:
-        listing["firstSeen"] = known.get(listing["id"], today)
+        listing["firstSeen"] = known.get(listing["id"], first_seen)
 
 
 # ---------------------------------------------------------------------------
@@ -421,10 +432,15 @@ def refusal(listings: list, previous: dict, *, bootstrap: bool,
     which is a fact about the scene's coverage, not a fault. Failing on it would
     put a red run on the schedule twice a day for a known reason, and an alarm
     that cries every twelve hours is one nobody reads by the end of the week.
+
+    Nor is a listing lost when its night has simply been and gone. Only listings
+    still ahead count, or the last reading on the board would fail every run
+    after it.
     """
     if listings or bootstrap:
         return None
-    if previous.get("events"):
+    cutoff = today().isoformat()
+    if any(item.get("date", cutoff) >= cutoff for item in previous.get("events", [])):
         return "the board had listings and now has none"
     if not board_exists:
         return "there is no board yet; run once with --bootstrap to create one"

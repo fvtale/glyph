@@ -48,9 +48,33 @@ no charts, no counters, no analysis. The metaphor sets the tone and then gets ou
 of the way.
 
 The slogan — **The most beautiful kind of data** — sits beside the wordmark in
-the header on every page except the landing one, in serif italic behind a hairline
-rule, and folds away under 900px before it can crowd the nav. On the landing page
-the hero says it at full size instead, so no page ever prints it twice.
+the header on every page, in serif italic behind a hairline rule, and folds away
+under 900px before it can crowd the nav. The landing page used to say it at full
+size in the hero; the featured event has that space now, so the header carries it
+there too. No page ever prints it twice.
+
+## The featured event
+
+The landing page opens on one event, set as a day. Each hour is a band, and the
+bands walk from paper at 1pm, through oxblood at sunset, to the board's
+near-black and cyan at 11pm: the one place the two rooms meet. The slash between
+names is how prose quotes a line break in a poem.
+
+- The markup holds everything a visitor reads. `Glyph.feature()` only marks the
+  hour that is on now, and swaps anything carrying `data-phase` (`before`,
+  `during`, `after`) as the event starts and ends.
+- It is a typographic piece. A venue's poster or photographs belong to the
+  people who made them, so they are credited and linked, and only go on the page
+  with permission.
+- It says plainly that Glyph is not affiliated, and links to the event's page.
+
+To feature something else, replace the `<article class="feature">`, its notes,
+the JSON-LD block and the `og:` tags in `index.html`, plus the share image in
+`assets/img/`. To run without one, delete those and the `Glyph.feature()` call,
+and make the `Glyph keeps the calendar` heading the page's `h1`.
+
+`og:` and canonical URLs are the one exception to relative links: the services
+that read them need absolute addresses, so update them if the site moves.
 
 ## Adding a page
 
